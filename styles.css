@@ -172,3 +172,50 @@
     background-color: rgba(76, 175, 80, 0.2) !important;
   }
 }
+
+/* EL2 Hover effect cho đáp án đúng */
+.azota-el2-correct-answer {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Khi hover vào đáp án đúng, radio button sẽ có ruột lõi màu xám */
+.azota-el2-correct-answer:hover input[type="radio"] {
+  position: relative;
+}
+
+/* Tạo ruột lõi màu xám mờ cho radio button khi hover - khó nhìn, chỉ thấy khi nhìn kỹ */
+.azota-el2-correct-answer:hover input[type="radio"]::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #c0c0c0 !important;
+  opacity: 0.35 !important;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Đảm bảo radio button có thể hiển thị ruột lõi */
+.azota-el2-correct-answer input[type="radio"].azota-el2-hover-indicator {
+  position: relative;
+}
+
+.azota-el2-correct-answer input[type="radio"].azota-el2-hover-indicator::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #878787 !important;
+  opacity: 0.35 !important;
+  pointer-events: none;
+  z-index: 1;
+}

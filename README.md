@@ -70,9 +70,29 @@ cd azota-helper
 └── api-keys.txt.example   # Template API keys
 ```
 
+## 🎓 Hỗ trợ Elearning 2 VKU
+
+Extension cũng hỗ trợ làm bài trắc nghiệm trên **elearning2.vku.udn.vn**
+
+### Cách sử dụng
+1. Bật **EL2 Mode** trong popup extension
+2. Click vào bất kỳ đáp án nào trong câu hỏi (chờ 5-10s)
+3. Extension sẽ phân tích và đánh dấu đáp án đúng
+
+### Cách nhận biết đáp án đúng
+
+| Chế độ | Cách hiển thị |
+|--------|---------------|
+| **Thông báo TẮT** (mặc định) | Hover chuột vào đáp án → radio button của đáp án đúng sẽ có **ruột lõi màu xám** |
+| **Thông báo BẬT** | Đáp án đúng có **viền xanh lá** bao quanh |
+
+> 💡 **Mẹo**: Ở chế độ mặc định, chỉ cần di chuột qua các đáp án để xem đáp án nào có dấu hiệu đặc biệt trong radio button!
+
+---
+
 ## ⚠️ Lưu ý
 
-- Extension chỉ hoạt động trên `À Zố Tà`
+- Extension hoạt động trên `À Zố Tà` và `Elearning 2 VKU`
 - Cần kết nối internet để sử dụng Gemini API
 - API keys được lưu trữ cục bộ trên máy
 - Nếu gặp lỗi 503 và Request Timeout nhấn tiếp đáp án 1 lần nữa (chờ 5-10s, còn lỗi spam tiếp)

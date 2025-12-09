@@ -6,6 +6,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const testBtn = document.getElementById('testBtn');
     const status = document.getElementById('status');
     const minimalToggle = document.getElementById('minimalMode');
+    const azotaToggle = document.getElementById('azotaMode');
+    const el2Toggle = document.getElementById('el2Mode');
     
     console.log('Test button found:', testBtn);
     console.log('Status element found:', status);
@@ -43,13 +45,87 @@ document.addEventListener('DOMContentLoaded', function() {
       minimalToggle.addEventListener('change', async () => {
         const isMinimal = minimalToggle.checked;
         chrome.storage.local.set({ minimalMode: isMinimal });
-        // Notify active Azota tab
+        // Notify active tabs
         const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-        if (tab && tab.url && tab.url.includes('azota.vn')) {
+        if (tab && tab.url && (tab.url.includes('azota.vn') || tab.url.includes('elearning2.vku.udn.vn') || tab.url.startsWith('file://') || tab.url.includes('127.0.0.1') || tab.url.includes('localhost'))) {
           try {
             await chrome.tabs.sendMessage(tab.id, { action: 'minimalModeChanged', minimalMode: isMinimal });
           } catch (e) {
             console.log('Could not send minimal mode message to tab:', e);
+          }
+        }
+      });
+    }
+
+    // Load and handle Azota toggle
+    if (azotaToggle) {
+      chrome.storage.local.get(['azotaMode'], (result) => {
+        // Mặc định bật Azota
+        const isAzota = result.azotaMode ?? true;
+        azotaToggle.checked = isAzota;
+
+        if (result.azotaMode === undefined) {
+          chrome.storage.local.set({ azotaMode: true, el2Mode: false });
+        }
+      });
+
+      azotaToggle.addEventListener('change', async () => {
+        const isAzota = azotaToggle.checked;
+        if (isAzota) {
+          // Nếu bật Azota, tắt EL2
+          el2Toggle.checked = false;
+          chrome.storage.local.set({ azotaMode: true, el2Mode: false });
+        } else {
+          // Nếu tắt Azota, bật EL2
+          el2Toggle.checked = true;
+          chrome.storage.local.set({ azotaMode: false, el2Mode: true });
+        }
+        // Notify active tabs
+        const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+        if (tab && tab.url) {
+          try {
+            await chrome.tabs.sendMessage(tab.id, { 
+              action: 'modeChanged', 
+              azotaMode: azotaToggle.checked,
+              el2Mode: el2Toggle.checked
+            });
+          } catch (e) {
+            console.log('Could not send mode change message to tab:', e);
+          }
+        }
+      });
+    }
+
+    // Load and handle EL2 toggle
+    if (el2Toggle) {
+      chrome.storage.local.get(['el2Mode'], (result) => {
+        // Mặc định tắt EL2
+        const isEl2 = result.el2Mode ?? false;
+        el2Toggle.checked = isEl2;
+      });
+
+      el2Toggle.addEventListener('change', async () => {
+        const isEl2 = el2Toggle.checked;
+        if (isEl2) {
+          // Nếu bật EL2, tắt Azota
+          azotaToggle.checked = false;
+          chrome.storage.local.set({ azotaMode: false, el2Mode: true });
+        } else {
+          // Nếu tắt EL2, bật Azota
+          azotaToggle.checked = true;
+          chrome.storage.local.set({ azotaMode: true, el2Mode: false });
+        }
+        // Notify active tabs
+        const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+        if (tab && tab.url) {
+          try {
+            await chrome.tabs.sendMessage(tab.id, { 
+              action: 'modeChanged', 
+              azotaMode: azotaToggle.checked,
+              el2Mode: el2Toggle.checked
+            });
+          } catch (e) {
+            console.log('Could not send mode change message to tab:', e);
           }
         }
       });
@@ -70,7 +146,7 @@ document.addEventListener('DOMContentLoaded', function() {
     try {
       // Lấy thông tin API key từ content script
       const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-      if (tab && tab.url && tab.url.includes('azota.vn')) {
+      if (tab && tab.url && (tab.url.includes('azota.vn') || tab.url.includes('elearning2.vku.udn.vn') || tab.url.startsWith('file://'))) {
         try {
           const response = await chrome.tabs.sendMessage(tab.id, { action: 'getApiKeyInfo' });
           if (response && response.keyInfo) {
@@ -170,7 +246,7 @@ document.addEventListener('DOMContentLoaded', function() {
       const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
       let keyInfo = null;
       
-      if (tab && tab.url && tab.url.includes('azota.vn')) {
+      if (tab && tab.url && (tab.url.includes('azota.vn') || tab.url.includes('elearning2.vku.udn.vn') || tab.url.startsWith('file://'))) {
         try {
           const response = await chrome.tabs.sendMessage(tab.id, { action: 'getApiKeyInfo' });
           if (response && response.keyInfo) {

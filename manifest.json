@@ -7,16 +7,32 @@
     "storage",
     "contextMenus",
     "scripting",
-    "commands"
+    "commands",
+    "tabs"
   ],
   "host_permissions": [
     "https://azota.vn/*",
+    "https://elearning2.vku.udn.vn/*",
     "https://generativelanguage.googleapis.com/*",
-    "https://storage.googleapis.com/*"
+    "https://storage.googleapis.com/*",
+    "file:///*",
+    "http://127.0.0.1:5500/*"
   ],
   "content_scripts": [
     {
       "matches": ["https://azota.vn/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_end"
+    },
+    {
+      "matches": ["https://elearning2.vku.udn.vn/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_end"
+    },
+    {
+      "matches": ["http://127.0.0.1:5500/*"],
       "js": ["content.js"],
       "css": ["styles.css"],
       "run_at": "document_end"
@@ -38,7 +54,7 @@
   "web_accessible_resources": [
     {
       "resources": ["gemini-api.js", "api-keys.txt", "api-key-manager.js"],
-      "matches": ["https://azota.vn/*"]
+      "matches": ["https://azota.vn/*", "https://elearning2.vku.udn.vn/*", "file:///*", "http://127.0.0.1:5500/*", "http://localhost/*"]
     }
   ],
   "commands": {
